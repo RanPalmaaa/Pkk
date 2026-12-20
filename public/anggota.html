@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id" data-api-base="/api">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClasSpace - Anggota Kelas</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="anggotaPage">
+
+    <header>
+        <div class="headerTop">
+            <a id="logoContainer" class="konfigurasiBrand" href="index.html"
+                aria-label="Kembali ke halaman utama ClasSpace">
+                <h1 id="logo">ClassSpace</h1>
+                <h1 id="logo_ver"> - Anggota Kelas</h1>
+            </a>
+
+            <div class="konfigurasiHeaderRight">
+                <span class="konfigurasiUser" id="anggotaUser">Memuat sesi...</span>
+                <a class="btn konfigurasiBack" href="index.html">Kembali</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="konfigurasiMain" id="anggotaMain">
+        <div class="konfigurasiState" id="anggotaState">
+            <h1 id="anggotaStateJudul">Memuat anggota kelas...</h1>
+            <p id="anggotaStateTeks">Menghubungkan ke server.</p>
+        </div>
+
+        <section class="listTempl konfigurasiPanel" id="anggotaPanel" hidden
+            aria-live="polite">
+            <div class="konfigurasiPanel__head">
+                <div class="konfigurasiPanel__heading">
+                    <h1>Anggota Kelas</h1>
+                    <p class="konfigurasiPanel__desc" id="anggotaDeskripsi">
+                        Daftar akun yang tergabung di kelas.
+                    </p>
+                </div>
+
+                <div class="konfigurasiPanel__aksi">
+                    <span class="anggotaJumlah" id="anggotaJumlah">0 anggota</span>
+                </div>
+            </div>
+
+            <p class="konfigurasiStatus" id="anggotaStatus" role="status" hidden></p>
+
+            <div class="konfigurasiDaftar" id="anggotaDaftar"></div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/anggota.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id" data-api-base="/api">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClasSpace - Konfigurasi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="konfigurasiPage">
+
+    <header>
+        <div class="headerTop">
+            <a id="logoContainer" class="konfigurasiBrand" href="index.html"
+                aria-label="Kembali ke halaman utama ClasSpace">
+                <h1 id="logo">ClassSpace</h1>
+                <h1 id="logo_ver"> - Konfigurasi</h1>
+            </a>
+
+            <div class="konfigurasiHeaderRight">
+                <span class="konfigurasiUser" id="konfigurasiUser">Memuat sesi...</span>
+                <a class="btn konfigurasiBack" href="index.html">Kembali</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="konfigurasiMain" id="konfigurasiMain">
+        <div class="konfigurasiState" id="konfigurasiState">
+            <h1 id="konfigurasiStateJudul">Memuat konfigurasi...</h1>
+            <p id="konfigurasiStateTeks">Menghubungkan ke server.</p>
+        </div>
+
+        <div class="konfigurasiLayout" id="konfigurasiLayout" hidden>
+            <!-- LIST KIRI -->
+            <aside class="listTempl konfigurasiNav" aria-label="Kategori konfigurasi">
+                <h2 class="listTitle konfigurasiNav__judul">Konfigurasi</h2>
+
+                <nav class="konfigurasiNav__list">
+                    <button class="konfigurasiNav__item" type="button"
+                        data-kategori="mapel" aria-pressed="true">
+                        <span>Mata Pelajaran</span>
+                        <span class="konfigurasiNav__jumlah" id="jumlahMapel">0</span>
+                    </button>
+                    <button class="konfigurasiNav__item" type="button"
+                        data-kategori="jadwal" aria-pressed="false">
+                        <span>Jadwal</span>
+                        <span class="konfigurasiNav__jumlah" id="jumlahJadwal">0</span>
+                    </button>
+                    <button class="konfigurasiNav__item" type="button"
+                        data-kategori="notifikasi" aria-pressed="false">
+                        <span>Notifikasi</span>
+                        <span class="konfigurasiNav__jumlah" id="jumlahNotifikasi">0</span>
+                    </button>
+                </nav>
+            </aside>
+
+            <!-- PANEL KANAN -->
+            <section class="listTempl konfigurasiPanel" aria-live="polite">
+                <div class="konfigurasiPanel__head">
+                    <div class="konfigurasiPanel__heading">
+                        <h1 id="konfigurasiPanelJudul">Mata Pelajaran</h1>
+                        <p class="konfigurasiPanel__desc" id="konfigurasiDeskripsi">
+                            Semua mata pelajaran yang ada di kelas.
+                        </p>
+                    </div>
+
+                    <div class="konfigurasiPanel__aksi">
+                        <button class="btn konfigurasiBtn konfigurasiBtn--ghost" type="button"
+                            id="konfigurasiKelolaKategori" hidden>Kelola Kategori</button>
+                        <a class="btn konfigurasiBtn konfigurasiBtn--ghost" id="konfigurasiLihat"
+                            href="index.html#tugasId" target="_blank" rel="noopener">
+                            Buka halaman
+                        </a>
+                        <button class="btn konfigurasiBtn" type="button" id="konfigurasiTambah">
+                            Tambah Mata Pelajaran
+                        </button>
+                    </div>
+                </div>
+
+                <p class="konfigurasiStatus" id="konfigurasiStatus" role="status" hidden></p>
+
+                <div class="konfigurasiDaftar" id="konfigurasiDaftar"></div>
+            </section>
+        </div>
+    </main>
+
+    <datalist id="konfigurasiKategoriList">
+        <option value="Pengumuman"></option>
+        <option value="Tugas"></option>
+        <option value="Jadwal"></option>
+        <option value="Nilai"></option>
+    </datalist>
+
+    <!-- MODAL TAMBAH / EDIT -->
+    <div class="modal" id="modalKonfigurasi" hidden>
+        <div class="modal__backdrop" data-tutup-konfigurasi></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true"
+            aria-labelledby="modalKonfigurasiJudul">
+            <div class="modal__head">
+                <h2 id="modalKonfigurasiJudul">Tambah Mata Pelajaran</h2>
+                <button class="modal__close" type="button" data-tutup-konfigurasi
+                    aria-label="Tutup">&times;</button>
+            </div>
+
+            <form id="formKonfigurasi" class="profilForm konfigurasiForm" novalidate>
+                <p class="formError" id="konfigurasiFormError" hidden></p>
+
+                <div class="profilForm__grid" id="konfigurasiFields"></div>
+
+                <div class="modal__actions">
+                    <button class="btn konfigurasiBtn konfigurasiBtn--ghost" type="button"
+                        data-tutup-konfigurasi>Batal</button>
+                    <button class="btn konfigurasiBtn" type="submit" id="konfigurasiSimpan">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KATEGORI MATA PELAJARAN -->
+    <div class="modal" id="modalKategori" hidden>
+        <div class="modal__backdrop" data-tutup-kategori></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true"
+            aria-labelledby="modalKategoriJudul">
+            <div class="modal__head">
+                <h2 id="modalKategoriJudul">Kategori Mata Pelajaran</h2>
+                <button class="modal__close" type="button" data-tutup-kategori
+                    aria-label="Tutup">&times;</button>
+            </div>
+
+            <form class="profilForm konfigurasiForm" id="formKategori" novalidate>
+                <p class="formError" id="kategoriError" hidden></p>
+
+                <div class="kategoriForm">
+                    <label class="profilForm__field" for="kategoriNama">
+                        Nama kategori
+                        <input type="text" id="kategoriNama" maxlength="80" required>
+                    </label>
+                    <button class="btn konfigurasiBtn" type="submit" id="kategoriSimpan">
+                        Tambah
+                    </button>
+                    <button class="btn konfigurasiBtn konfigurasiBtn--ghost" type="button"
+                        id="kategoriBatal" hidden>Batal edit</button>
+                </div>
+
+                <p class="konfigurasiKategori__hint">
+                    
+<p class="konfigurasiStatus" id="kategoriStatus" role="status" hidden></p>
+
+            </form>
+
+            <div class="konfigurasiKategori" id="kategoriDaftar"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <datalist id="mapelTemplateList">
+        <option value="Matematika"></option>
+        <option value="Bahasa Indonesia"></option>
+        <option value="Bahasa Inggris"></option>
+        <option value="Bahasa Mandarin"></option>
+        <option value="Bahasa Jepang"></option>
+        <option value="PPKN / PP"></option>
+        <option value="Agama"></option>
+        <option value="Fisika"></option>
+        <option value="Kimia"></option>
+        <option value="Informatika"></option>
+    </datalist>
+
+    <script src="js/konfigurasi.js"></script>
+</body>
+</html>

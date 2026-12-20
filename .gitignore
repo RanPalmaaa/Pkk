@@ -1,0 +1,9 @@
+# Dependency
+node_modules/
+
+# Konfigurasi lokal
+.env
+
+# Foto profil hasil unggahan pengguna
+public/uploads/avatars/*
+!public/uploads/avatars/.gitkeep

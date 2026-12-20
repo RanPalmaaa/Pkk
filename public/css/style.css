@@ -1,0 +1,2674 @@
+/* ==========================================================================
+   1. RESET & VARIABEL
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Skala global tampilan: 75% = sekitar 25% lebih kecil dari ukuran asli.
+   Ubah nilai ini saja untuk membesarkan/mengecilkan seluruh halaman. */
+html {
+    font-size: 75%;
+}
+
+:root {
+    --primary: royalblue;
+}
+
+/* Tema tampilan: "Biru" memakai nilai default, "Green" mengganti warna
+   dasar sehingga seluruh elemen turunan --primary ikut berubah. */
+:root[data-tema="green"] {
+    --primary: seagreen;
+}
+
+/* ==========================================================================
+   2. DASAR
+   ========================================================================== */
+body {
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: 100vw;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+h1, h2, h3, h4, p {
+    color: white;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+/* ==========================================================================
+   3. LAYOUT UTAMA
+   ========================================================================== */
+main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+}
+
+header {
+    background-color: color-mix(in srgb, var(--primary), black 25%);
+}
+
+section {
+    display: none;
+}
+
+section.active {
+    display: flex;
+    flex: 1;
+}
+
+.contTempl {
+    display: flex;
+    flex: 1;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.listTempl {
+    border: 0.13125rem solid;
+    border-color: color-mix(in srgb, var(--primary), rgb(112, 125, 131) 80%);
+    border-radius: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    background-color: color-mix(in srgb, var(--primary), rgb(0, 0, 0) 25%);
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 1);
+}
+
+/* ==========================================================================
+   4. HEADER & NAVIGASI
+   ========================================================================== */
+header h1 {
+    padding: 0.75rem;
+    font-size: 2.2rem;
+    color: white;
+    margin: 0.625rem;
+}
+
+.headerTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-right: 1.25rem;
+}
+#logoContainer{
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+}
+
+
+#logo{
+    padding-right: 0;
+    margin-right: 0;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+#logo:hover{
+    opacity: 0.6;
+}
+
+#logo_ver{
+    padding-left: 2;
+    margin-left: 0;
+}
+
+.btnSettings {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 40%);
+    border: 0.125rem solid color-mix(in srgb, var(--primary), white 25%);
+    border-radius: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.btnSettings:hover {
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.btnSettings svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: white;
+    stroke: #fff;
+}
+
+.settingsMenu {
+    position: relative;
+    z-index: 20;
+}
+
+.settingsDropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 14rem;
+    padding: 0.5rem;
+    background-color: color-mix(in srgb, var(--primary), black 30%);
+    border: 0.13125rem solid;
+    border-color: color-mix(in srgb, var(--primary), rgb(112, 125, 131) 80%);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.settingsDropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.settingsDropdown__title {
+    margin: 0;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.settingsDropdown__item {
+    display: block;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: white;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.settingsDropdown__item:hover,
+.settingsDropdown__item:focus-visible {
+    background-color: rgb(255, 255, 255, 0.15);
+    outline: none;
+}
+
+.settingsDropdown__item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.settingsDropdown__item:disabled:hover {
+    background-color: transparent;
+}
+
+.settingsDropdown__divider {
+    margin: 0.4rem 0.25rem;
+    border: 0;
+    border-top: 0.0625rem solid color-mix(in srgb, var(--primary), white 30%);
+}
+
+.headerNav {
+    display: flex;
+    flex-direction: row;
+}
+
+.btn {
+    background-color: inherit;
+    cursor: pointer;
+    color: white;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.btn__header {
+    font-size: 1.4rem;
+    flex: 1;
+    padding: 1.125rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 65%);
+    transition: background-color 0.3s;
+}
+
+.btn__header:hover {
+    background-color: color-mix(in srgb, var(--primary), rgb(255, 255, 255, 0.5) 50%);
+}
+
+.btn__header.tabbed {
+    background-color: color-mix(in srgb, var(--primary), white 35%);
+}
+
+/* ==========================================================================
+   5. BERANDA / HERO
+   ========================================================================== */
+.heroImg {
+    aspect-ratio: 16 / 9;
+    background-image:
+        linear-gradient(to bottom, rgb(0, 28, 67, 1) 0%, transparent 25%, transparent 93%, rgb(1, 64, 133, 1) 100%),
+        url(../assets/img/hero1.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 1.5rem;
+    justify-content: flex-start;
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.heroTitle {
+    text-shadow: 0.625rem 0.625rem 0.625rem black;
+    font-size: 2.5rem;
+}
+
+.heroTitle h1,
+.heroTitle h2 {
+    transition: 0.5s;
+    width: fit-content;
+    cursor: default;
+}
+
+.heroTitle h1:hover,
+.heroTitle h2:hover {
+    transform: translateY(-10%);
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   6. DAFTAR (LIST) & DROPDOWN
+   ========================================================================== */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    align-items: flex-start;
+}
+
+.listTitle {
+    margin: 1.5rem;
+    font-size: 2.4rem;
+}
+
+.list__item {
+    font-size: 1.4rem;
+    display: block;
+    width: 100%;
+    padding: 1.25rem;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+}
+
+.list__item-drop {
+    padding: 0;
+}
+
+.hoverBg {
+    transition: 0.5s;
+}
+
+.hoverBg:hover {
+    background-color: rgb(255, 255, 255, 0.4);
+}
+
+/* Dropdown animasi buka/tutup */
+.list__item-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: 0.5s ease;
+}
+
+.list__item-grid.dropped {
+    grid-template-rows: 1fr;
+}
+
+.list__item-grid > .list {
+    overflow: hidden;
+    min-height: 0;
+    visibility: hidden;
+    transition: 0.5s ease;
+}
+
+.list__item-grid.dropped > .list {
+    visibility: visible;
+}
+
+.btn-listdrop {
+    font-size: 1.9rem;
+    width: 100%;
+    color: white;
+    text-align: left;
+    padding: 0.75rem;
+    background-color: color-mix(in srgb, var(--primary), black 40%);
+}
+
+.btn-listdrop::after {
+    content: "\25BE";
+    display: inline-block;
+    margin-left: 0.5rem;
+    transition: transform 0.5s;
+}
+
+.btn-listdrop[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   7. DETAIL MATA PELAJARAN & TUGAS
+   ========================================================================== */
+.matPelDescript {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.descTitle {
+    width: 100%;
+    padding-left: 1.25rem;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+}
+
+.tugasListCont {
+    width: 100%;
+    height: 100%;
+    padding: 0.375rem;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+}
+
+#tugasList {
+    gap: 1.25rem;
+}
+
+/* ==========================================================================
+   8. JADWAL
+   ========================================================================== */
+.jadwalTable {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 4rem repeat(5, 1fr);
+    grid-auto-rows: minmax(2.625rem, auto);
+    padding: 0.25rem;
+    gap: 0.1875rem;
+    background-color: color-mix(in srgb, var(--primary), black 55%);
+    border-top: 0.0625rem solid color-mix(in srgb, var(--primary), white 18%);
+    border-radius: 0.25rem;
+}
+
+.jadwalTable__jam,
+.jadwalTable__hari {
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 35%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 30%);
+    border-radius: 0.3125rem;
+    letter-spacing: 0.02em;
+}
+
+.jadwalTable__hari {
+    background-color: color-mix(in srgb, var(--primary), black 20%);
+    font-size: 1.05rem;
+    box-shadow: inset 0 -0.125rem 0 color-mix(in srgb, var(--primary), white 22%);
+}
+
+.jadwalTable__jam {
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    color: white;
+    font-size: 0.95rem;
+    border-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.jadwalMatpel {
+    display: grid;
+    place-items: center;
+    padding: 0.5rem;
+    text-align: center;
+    font-size: 1.1rem;
+    color: white;
+    background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--primary), white 18%),
+        color-mix(in srgb, var(--primary), black 30%)
+    );
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 35%);
+    border-radius: 0.375rem;
+    box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.45);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.jadwalMatpel:hover {
+    background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--primary), white 28%),
+        color-mix(in srgb, var(--primary), black 20%)
+    );
+    border-color: color-mix(in srgb, var(--primary), white 50%);
+}
+
+/* ==========================================================================
+   9. AKUN / PROFIL
+   ========================================================================== */
+.cardTempl {
+    display: flex;
+    border: 0.125rem solid;
+    width: auto;
+    padding: 0.75rem;
+    border-radius: 1.5rem;
+}
+
+.cardTempl__grid {
+    display: grid;
+}
+
+.cardTempl__grid-acc {
+    grid-template-columns: auto 15rem;
+    align-items: flex-start;
+    width: min(100%, 56rem);
+    border: 0.13125rem solid;
+    border-color: color-mix(in srgb, var(--primary), rgb(112, 125, 131) 80%);
+    background-color: color-mix(in srgb, var(--primary), black 30%);
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 1);
+}
+
+.contTempl-acc {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.profileDesc {
+    grid-column: 1 / 3;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    background: linear-gradient(110deg, color-mix(in srgb, var(--primary), black 30%) 50%, rgb(140, 168, 253) 80%);
+}
+
+.profileDesc_Name {
+    padding: 0;
+}
+
+.profilePic {
+    width: 15rem;
+    border: 0.1875rem solid rgb(13, 151, 0);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    border-radius: 50%;
+    aspect-ratio: 1;
+}
+
+/* Tema Green: bingkai foto profil memakai biru tua agar lebih serasi
+   dengan latar hijau, bukan hijau yang menyatu dengan tema. */
+:root[data-tema="green"] .profilePic {
+    border-color: rgb(23, 49, 120);
+}
+
+#ProfilePicId {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.profileBtns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    width: min(100%, 56rem);
+}
+
+.btnAcc {
+    padding: 0.9rem 1.5rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 40%);
+    border: 0.125rem solid color-mix(in srgb, var(--primary), white 30%);
+    border-radius: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.btnAcc:hover {
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.btnLogout {
+    padding: 0.9rem 1.5rem;
+    color: white;
+    background-color: transparent;
+    border: 0.125rem solid color-mix(in srgb, var(--primary), white 35%);
+    border-radius: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.btnLogout:hover {
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.userDescBox {
+    padding: 0;
+    grid-column: 1 / 3;
+    background-color: color-mix(in srgb, var(--primary), black 25%);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(5.625rem, 0.5fr));
+}
+
+.userDesc {
+    padding: 0.75rem;
+    margin: 0;
+    border: 0.1875rem black solid;
+    border-left: 0;
+    border-bottom: 0;
+    display: flex;
+    gap: 0.5625rem;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.userDesc:nth-child(even) {
+    border-right: 0;
+}
+
+.userDesc dt {
+    color: white;
+    line-height: 1.5;
+    font-size: 1.1rem;
+}
+
+.userDesc dd {
+    line-height: 1.5;
+    font-size: 1.19rem;
+    color: white;
+}
+
+/* ==========================================================================
+   10. NOTIFIKASI
+   ========================================================================== */
+.contTempl-notif {
+    align-items: stretch;
+}
+
+.notifPanel {
+    flex: 0 1 22.5rem;
+    min-width: 17.5rem;
+}
+
+#notifList {
+    max-height: 62vh;
+    overflow-y: auto;
+}
+
+.notif__item {
+    width: 100%;
+    border-bottom: 0.0625rem solid color-mix(in srgb, var(--primary), white 20%);
+}
+
+.notif__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 0;
+    text-align: left;
+    color: white;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.notif__btn:hover {
+    background-color: rgb(255, 255, 255, 0.15);
+}
+
+.notif__item.active .notif__btn {
+    background-color: color-mix(in srgb, var(--primary), white 25%);
+    box-shadow: inset 0.25rem 0 0 white;
+}
+
+/* Notifikasi yang sudah dilihat tampil lebih gelap */
+.notif__item.viewed .notif__btn {
+    background-color: color-mix(in srgb, var(--primary), black 65%);
+}
+
+.notif__item.viewed .notif__btn:hover {
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+}
+
+.notif__item.viewed .notif__title,
+.notif__item.viewed .notif__time {
+    color: white;
+}
+
+.notif__item.active.viewed .notif__btn {
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+}
+
+.notif__title {
+    font-size: 1.2rem;
+}
+
+.notif__time {
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+.notifDetail {
+    overflow: hidden;
+}
+
+.notifDetail__head {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+    border-bottom: 0.125rem solid color-mix(in srgb, var(--primary), white 20%);
+}
+
+.notifDetail__badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 62.4375rem;
+    font-size: 0.85rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.notifDetail__title {
+    margin: 0.75rem 0 0.375rem;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.notifDetail__time {
+    display: block;
+    font-size: 0.95rem;
+    color: white;
+}
+
+.notifDetail__body {
+    padding: 1.25rem 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: white;
+}
+
+/* Komentar notifikasi: avatar + username penulis, daftar, dan form kirim. */
+.notifDetail__komentar {
+    padding: 1rem 1.5rem 1.5rem;
+    border-top: 0.0625rem solid color-mix(in srgb, var(--primary), white 18%);
+}
+
+.notifKomentar__judul {
+    margin: 0.25rem 0 0.9rem;
+    font-size: 1.25rem;
+    color: white;
+}
+
+.notifKomentar__jumlah {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6rem;
+    margin-left: 0.25rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.85rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 22%);
+    border-radius: 0.2rem;
+}
+
+.notifKomentar__daftar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    max-height: 22rem;
+    overflow-y: auto;
+}
+
+.notifKomentar__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.8rem;
+    background-color: color-mix(in srgb, var(--primary), black 42%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 18%);
+    border-radius: 0.6rem;
+}
+
+.notifKomentar__avatar {
+    flex: 0 0 auto;
+    width: 2.4rem;
+    height: 2.4rem;
+    overflow: hidden;
+    background-color: color-mix(in srgb, var(--primary), black 55%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 25%);
+    border-radius: 50%;
+}
+
+.notifKomentar__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.notifKomentar__isi {
+    flex: 1;
+    min-width: 0;
+}
+
+.notifKomentar__kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.6rem;
+}
+
+.notifKomentar__nama {
+    font-size: 1rem;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.notifKomentar__waktu {
+    font-size: 0.8rem;
+    color: white;
+}
+
+.notifKomentar__hapus {
+    margin-left: auto;
+    padding: 0.15rem 0.55rem;
+    font: inherit;
+    font-size: 0.8rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 22%);
+    border-radius: 0.4rem;
+    cursor: pointer;
+}
+
+.notifKomentar__hapus:hover,
+.notifKomentar__hapus:focus-visible {
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), rgb(255, 120, 120) 35%);
+    border-color: color-mix(in srgb, var(--primary), white 45%);
+    outline: none;
+}
+
+.notifKomentar__hapus:disabled {
+    cursor: progress;
+    opacity: 0.65;
+}
+
+.notifKomentar__teks {
+    margin: 0.25rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: white;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.notifKomentar__kosong {
+    margin: 0;
+    font-size: 0.95rem;
+    color: white;
+}
+
+.notifKomentar__status {
+    margin: 0;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.95rem;
+    color: white;
+    background-color: rgba(27, 94, 32, 0.35);
+    border: 0.0625rem solid #8ee6a0;
+    border-radius: 0.5rem;
+}
+
+.notifKomentar__status--error {
+    color: white;
+    background-color: rgba(179, 38, 30, 0.35);
+    border-color: #ff9c9c;
+}
+
+.notifKomentar__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+}
+
+.notifKomentar__label {
+    font-size: 0.85rem;
+    color: white;
+}
+
+.notifKomentar__input {
+    width: 100%;
+    min-height: 3.6rem;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 25%);
+    border-radius: 0.6rem;
+    resize: vertical;
+}
+
+.notifKomentar__input:focus {
+    outline: 0.125rem solid color-mix(in srgb, var(--primary), white 40%);
+    outline-offset: 0.1rem;
+}
+
+.notifKomentar__kirim {
+    align-self: flex-end;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.95rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), white 15%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 40%);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.notifKomentar__kirim:hover,
+.notifKomentar__kirim:focus-visible {
+    background-color: color-mix(in srgb, var(--primary), white 30%);
+    border-color: color-mix(in srgb, var(--primary), white 60%);
+    outline: none;
+}
+
+.notifKomentar__kirim:disabled {
+    cursor: progress;
+    opacity: 0.65;
+}
+
+/* ==========================================================================
+   11. UTILITAS
+   ========================================================================== */
+.pd-12 {
+    padding: 0.75rem;
+}
+
+.flex1 {
+    flex: 1;
+}
+
+/* ==========================================================================
+   12. HALAMAN LOGIN
+   ========================================================================== */
+.loginPage {
+    background-color: var(--primary);    
+}
+
+
+.loginMain {
+    display: grid;
+    place-items: center;
+    flex: 1;
+    padding: 1.5rem;
+    background: transparent;
+}
+
+.loginCard {
+    width: min(100% - 2rem, 26rem);
+    padding: 2.25rem 2rem;
+    border: 0.13125rem solid;
+    border-color: color-mix(in srgb, var(--primary), rgb(112, 125, 131) 80%);
+    border-radius: 1.5rem;
+    background-color: color-mix(in srgb, var(--primary), black 30%);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45);
+}
+
+.loginBrand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.loginBrand h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.loginForm[hidden] {
+    display: none;
+}
+
+.loginField {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.95rem;
+    color: white;
+}
+
+.loginField > span:first-child {
+    margin: 0.3rem 0 0;
+    font-weight: 600;
+    color: white;
+}
+
+.loginField input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 20%);
+
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.loginField input::placeholder {
+    color: white;
+}
+
+.loginField input:focus {
+    border-color: color-mix(in srgb, var(--primary), white 55%);
+    box-shadow: 0 0 0 0.1875rem rgba(255, 255, 255, 0.12);
+}
+
+.loginRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: white;
+}
+
+.loginCheck {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.loginCheck input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: color-mix(in srgb, var(--primary), white 30%);
+    cursor: pointer;
+}
+
+.loginError {
+    margin: 0.1rem 0;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.9rem;
+    color: white;
+    background-color: rgba(190, 40, 40, 0.35);
+    border: 0.0625rem solid rgba(255, 120, 120, 0.55);
+    border-radius: 0.5rem;
+}
+
+.loginBtn {
+    width: 100%;
+    margin-top: 0.15rem;
+    padding: 0.9rem 1.5rem;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), white 18%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 45%);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.loginBtn:hover {
+    background-color: color-mix(in srgb, var(--primary), white 30%);
+}
+
+.loginBtn:active {
+    transform: translateY(0.0625rem);
+}
+
+.loginBtn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.loginBack {
+    margin: 1.5rem 0 0;
+    padding-top: 1.1rem;
+    text-align: center;
+    border-top: 0.0625rem solid color-mix(in srgb, var(--primary), white 18%);
+}
+
+.loginBack a {
+    font-size: 0.9rem;
+    color: white;
+    border-bottom: 0.0625rem solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.loginBack a:hover {
+    color: white;
+    border-color: color-mix(in srgb, white, var(--primary) 30%);
+}
+
+.authTabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.35rem;
+    padding: 0.25rem;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+    border-radius: 0.6rem;
+}
+
+.authTab {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: white;
+    background: transparent;
+    border: none;
+    border-radius: 0.45rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.authTab:hover {
+    color: white;
+}
+
+.authTab.active {
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), white 15%);
+    box-shadow: 0 0.125rem 0.4rem rgba(0, 0, 0, 0.25);
+}
+
+.loginOptional {
+    font-size: 0.8rem;
+    color: white;
+    font-weight: normal;
+}
+
+
+.loginSwitch {
+    margin: 0.25rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: white;
+    text-align: center;
+}
+
+.btnLink {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: 600;
+    color: white;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.btnLink:hover {
+    color: white;
+}
+
+/* ==========================================================================
+   13. MODAL UBAH PROFIL
+   ========================================================================== */
+body.modalTerbuka {
+    overflow: hidden;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(0.125rem);
+}
+
+.modal__dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 46rem);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    background-color: color-mix(in srgb, var(--primary), black 32%);
+    border: 0.125rem solid color-mix(in srgb, var(--primary), white 35%);
+    border-radius: 1rem;
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.6);
+}
+
+.modal__dialog--kecil {
+    width: min(100%, 26rem);
+}
+
+/* Preferensi tampilan: dua pilihan warna dengan contoh warna. */
+.temaInfo {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: white;
+}
+
+.temaPilihan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.temaOpsi {
+    display: flex;
+    flex: 1 1 8rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.75rem;
+    font: inherit;
+    text-align: left;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 42%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 22%);
+    border-radius: 0.6rem;
+    cursor: pointer;
+}
+
+.temaOpsi:hover,
+.temaOpsi:focus-visible {
+    border-color: color-mix(in srgb, var(--primary), white 45%);
+    outline: none;
+}
+
+.temaOpsi[aria-pressed="true"] {
+    background-color: color-mix(in srgb, var(--primary), white 16%);
+    border-color: color-mix(in srgb, var(--primary), white 60%);
+}
+
+.temaOpsi__contoh {
+    width: 100%;
+    height: 2.5rem;
+    border-radius: 0.4rem;
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 30%);
+}
+
+.temaOpsi__contoh--biru {
+    background-color: royalblue;
+}
+
+.temaOpsi__contoh--green {
+    background-color: seagreen;
+}
+
+.temaOpsi__nama {
+    font-weight: bold;
+}
+
+.temaOpsi__ket {
+    font-size: 0.8rem;
+    color: white;
+}
+
+.modal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.modal__head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.75rem;
+    line-height: 1;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 30%);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.modal__close:hover {
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.profilForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.profilForm__photo {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem;
+    background-color: color-mix(in srgb, var(--primary), black 20%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 22%);
+    border-radius: 0.75rem;
+}
+
+#formFotoPreview {
+    flex: 0 0 auto;
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: cover;
+    border: 0.1875rem solid black;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+}
+
+.profilForm__photoInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.profilForm__fileLabel {
+    font-weight: bold;
+    color: white;
+}
+
+.profilForm__photoInfo input[type="file"] {
+    max-width: 100%;
+    font-size: 0.9rem;
+    color: white;
+}
+
+.profilForm__photoInfo input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.5rem 0.9rem;
+    font: inherit;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 30%);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.profilForm__photoInfo input[type="file"]::file-selector-button:hover {
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.profilForm__hint {
+    margin: 0;
+    font-size: 0.85rem;
+    color: white;
+}
+
+.profilForm__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.profilForm__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: 0.95rem;
+    color: white;
+}
+
+.profilForm__field--full {
+    grid-column: 1 / -1;
+}
+
+.profilForm__field input,
+.profilForm__field textarea,
+.profilForm__field select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 28%);
+    border-radius: 0.5rem;
+}
+
+.profilForm__field textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+.profilForm__field input:focus,
+.profilForm__field textarea:focus,
+.profilForm__field select:focus {
+    outline: 0.125rem solid color-mix(in srgb, var(--primary), white 55%);
+    outline-offset: 0.0625rem;
+}
+
+.profilForm__readonly {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 55%);
+    border: 0.0625rem dashed color-mix(in srgb, var(--primary), white 28%);
+    border-radius: 0.5rem;
+}
+
+.formError {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    color: white;
+    background-color: rgba(179, 38, 30, 0.35);
+    border: 0.0625rem solid #ff9c9c;
+    border-radius: 0.5rem;
+}
+
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+.profileStatus {
+    width: min(100%, 56rem);
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+    text-align: right;
+    color: white;
+    background-color: rgba(27, 94, 32, 0.35);
+    border: 0.0625rem solid #8ee6a0;
+    border-radius: 0.5rem;
+}
+
+@media (max-width: 40rem) {
+    .profilForm__photo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profilForm__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Proteksi sesi: sembunyikan isi halaman sampai /api/auth/me selesai dicek.
+   Class ini dilepas oleh js/session.js (atau lewat failsafe 4 detik). */
+html.authChecking body {
+    visibility: hidden;
+}
+
+/* ==========================================================================
+   14. HALAMAN KONFIGURASI
+   ========================================================================== */
+.konfigurasiBrand {
+    display: flex;
+    flex-direction: row;
+    color: white;
+}
+
+.konfigurasiHeaderRight {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.konfigurasiUser {
+    color: white;
+    font-size: 1rem;
+}
+
+.konfigurasiBack {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 0.7rem 1rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 40%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 30%);
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease;
+}
+
+.konfigurasiBack:hover {
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.konfigurasiMain {
+    gap: 1.25rem;
+    padding: 1.25rem;
+}
+
+/* Dialog konfigurasi juga memakai sudut kotak (tanpa radius). */
+.konfigurasiPage .modal__dialog {
+    border-radius: 0;
+}
+
+.konfigurasiLayout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.konfigurasiLayout[hidden],
+.konfigurasiState[hidden],
+.konfigurasiBtn[hidden] {
+    display: none;
+}
+
+.konfigurasiNav {
+    position: sticky;
+    top: 1.25rem;
+    flex: 0 1 18rem;
+    min-width: 14rem;
+}
+
+/* Kotak konfigurasi tampil tanpa sudut membulat. */
+.konfigurasiNav,
+.konfigurasiPanel {
+    border-radius: 0;
+}
+
+.konfigurasiNav__judul {
+    margin: 1.25rem 1.25rem 0.75rem;
+    font-size: 1.7rem;
+}
+
+.konfigurasiNav__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0 1rem 1rem;
+}
+
+.konfigurasiNav__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    font-size: 1.1rem;
+    color: white;
+    text-align: left;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 22%);
+    border-radius: 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.konfigurasiNav__item:hover,
+.konfigurasiNav__item:focus-visible {
+    background-color: color-mix(in srgb, var(--primary), white 15%);
+    border-color: color-mix(in srgb, var(--primary), white 45%);
+    outline: none;
+}
+
+.konfigurasiNav__item[aria-pressed="true"],
+.konfigurasiNav__item[aria-pressed="true"]:hover,
+.konfigurasiNav__item[aria-pressed="true"]:focus-visible {
+    background-color: color-mix(in srgb, var(--primary), black 12%);
+    border-color: color-mix(in srgb, var(--primary), white 70%);
+    box-shadow: inset 0.25rem 0 0 white;
+}
+
+.konfigurasiNav__jumlah {
+    flex: 0 0 auto;
+    min-width: 1.8rem;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+    background-color: color-mix(in srgb, var(--primary), black 55%);
+}
+
+.konfigurasiNav__hint {
+    margin: 0 1.25rem 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: white;
+}
+
+.konfigurasiPanel {
+    flex: 1;
+    min-width: 0;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+.konfigurasiPanel__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.konfigurasiPanel__heading h1 {
+    margin: 0;
+    font-size: 1.9rem;
+}
+
+.konfigurasiPanel__desc {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: white;
+}
+
+.konfigurasiPanel__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.konfigurasiBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), white 15%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 40%);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.konfigurasiBtn:hover,
+.konfigurasiBtn:focus-visible {
+    background-color: color-mix(in srgb, var(--primary), white 30%);
+    border-color: color-mix(in srgb, var(--primary), white 60%);
+    outline: none;
+}
+
+.konfigurasiBtn--ghost {
+    background-color: color-mix(in srgb, var(--primary), black 35%);
+}
+
+.konfigurasiBtn--danger {
+    background-color: rgba(179, 38, 30, 0.5);
+    border-color: #ff9c9c;
+}
+
+.konfigurasiBtn--danger:hover,
+.konfigurasiBtn--danger:focus-visible {
+    background-color: rgba(179, 38, 30, 0.75);
+    border-color: #ffd0d0;
+}
+
+.konfigurasiDaftar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.konfigurasiItem {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    background-color: color-mix(in srgb, var(--primary), black 35%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 22%);
+    border-radius: 0;
+}
+
+.konfigurasiItem__utama {
+    min-width: 0;
+}
+
+.konfigurasiItem__judul {
+    margin: 0;
+    font-size: 1.25rem;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.konfigurasiItem__meta {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.konfigurasiItem__isi {
+    margin: 0.55rem 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: white;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.konfigurasiItem__badge {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+    border-radius: 62.4375rem;
+}
+
+.konfigurasiItem__aksi {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.5rem;
+}
+
+.konfigurasiItem__aksi .konfigurasiBtn {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+.konfigurasiKosong {
+    margin: 0;
+    margin-top: 5px;
+    padding: 1.5rem;
+    text-align: center;
+    line-height: 1.5;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem color-mix(in srgb, var(--primary), white 28%);
+    border-radius: 0;
+}
+
+.konfigurasiStatus {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    color: white;
+    background-color: rgba(27, 94, 32, 0.35);
+    border: 0.0625rem solid #8ee6a0;
+    border-radius: 0;
+}
+
+.konfigurasiStatus[hidden] {
+    display: none;
+}
+
+.konfigurasiStatus--error {
+    color: white;
+    background-color: rgba(179, 38, 30, 0.35);
+    border-color: #ff9c9c;
+}
+
+.konfigurasiState {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.konfigurasiState h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.konfigurasiState p {
+    max-width: 36rem;
+    margin: 0;
+    line-height: 1.5;
+    color: white;
+}
+
+.konfigurasiState--error h1 {
+    color: white;
+}
+
+.konfigurasiForm {
+    gap: 1rem;
+}
+
+.kategoriForm {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.kategoriForm .profilForm__field {
+    flex: 1 1 16rem;
+}
+
+.konfigurasiKategori {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+.konfigurasiKategori__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    background-color: color-mix(in srgb, var(--primary), black 35%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 22%);
+    border-radius: 0;
+}
+
+.konfigurasiKategori__utama {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.konfigurasiKategori__nama {
+    font-size: 1.1rem;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+.konfigurasiKategori__jumlah {
+    font-size: 0.85rem;
+    color: white;
+}
+
+.konfigurasiKategori__hint {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: white;
+}
+
+@media (max-width: 52rem) {
+    .konfigurasiLayout {
+        flex-direction: column;
+    }
+
+    .konfigurasiNav {
+        position: static;
+        align-self: stretch;
+        flex-basis: auto;
+    }
+
+    .konfigurasiNav__list {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .konfigurasiNav__item {
+        flex: 1 1 12rem;
+    }
+
+    .konfigurasiItem {
+        flex-direction: column;
+    }
+
+    .konfigurasiItem__aksi {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 40rem) {
+    .konfigurasiHeaderRight {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .konfigurasiPanel__aksi {
+        width: 100%;
+    }
+
+    .konfigurasiPanel__aksi .konfigurasiBtn {
+        flex: 1;
+    }
+
+    .konfigurasiItem__aksi {
+        align-self: stretch;
+    }
+
+    .konfigurasiKategori__item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .konfigurasiItem__aksi .konfigurasiBtn {
+        flex: 1;
+    }
+
+    .konfigurasiForm .profilForm__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   15. HALAMAN ANGGOTA KELAS
+   ========================================================================== */
+#anggotaPanel[hidden] {
+    display: none;
+}
+
+.anggotaJumlah {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.95rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 40%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 25%);
+    border-radius: 62.4375rem;
+}
+
+.anggotaItem {
+    align-items: center;
+}
+
+.anggotaIdentitas {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.anggotaAvatar {
+    flex: 0 0 auto;
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: cover;
+    background-color: color-mix(in srgb, var(--primary), black 55%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 25%);
+    border-radius: 50%;
+}
+
+.anggotaJabatan {
+    margin-bottom: 0;
+}
+
+.anggotaJabatan--ketua {
+    background-color: color-mix(in srgb, var(--primary), white 38%);
+}
+
+.anggotaJabatan--wakil {
+    background-color: color-mix(in srgb, var(--primary), white 24%);
+}
+
+.anggotaJabatan--penanggung_jawab {
+    background-color: color-mix(in srgb, var(--primary), white 14%);
+}
+
+.anggotaJabatan--bendahara {
+    background-color: color-mix(in srgb, var(--primary), black 8%);
+}
+
+.anggotaJabatan--siswa {
+    background-color: color-mix(in srgb, var(--primary), black 32%);
+}
+
+.anggotaSisi {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+}
+
+.anggotaAtur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.anggotaAtur__label {
+    font-size: 0.85rem;
+    color: white;
+}
+
+.anggotaAtur__pilih {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.9rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 25%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 28%);
+    border-radius: 0.4rem;
+}
+
+.anggotaAtur__pilih:focus-visible {
+    outline: 0.125rem solid color-mix(in srgb, var(--primary), white 45%);
+    outline-offset: 0.1rem;
+}
+
+.anggotaAtur__pilih option {
+    color: white;
+    background-color: #f3f6ff;
+}
+
+.anggotaAtur__simpan {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+}
+
+.anggotaAtur__simpan:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.anggotaAtur__simpan:disabled:hover {
+    background-color: color-mix(in srgb, var(--primary), white 15%);
+    border-color: color-mix(in srgb, var(--primary), white 40%);
+}
+
+@media (max-width: 52rem) {
+    .anggotaItem {
+        align-items: stretch;
+    }
+
+    .anggotaItem .anggotaJabatan {
+        align-self: flex-start;
+    }
+
+    .anggotaSisi {
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================================================
+   16. DROPDOWN TUGAS (HALAMAN TUGAS)
+   ========================================================================== */
+.tugasItem {
+    overflow: hidden;
+}
+
+.tugasItem__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    font-size: 1.4rem;
+}
+
+.tugasItem__toggle::after {
+    flex: 0 0 auto;
+    margin-left: 0;
+}
+
+.tugasItem__judul {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tugasInfo {
+    align-items: stretch;
+    background-color: color-mix(in srgb, var(--primary), black 60%);
+}
+
+.tugasInfo__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    border-top: 0.0625rem solid color-mix(in srgb, var(--primary), white 15%);
+}
+
+.tugasInfo__label {
+    flex: 0 0 6rem;
+    color: white;
+    font-weight: bold;
+}
+
+.tugasInfo__nilai {
+    flex: 1 1 12rem;
+    color: white;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Tombol Tambah + status singkat di atas daftar tugas. */
+.tugasHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding-right: 1.5rem;
+}
+
+.tugasHead .listTitle {
+    margin-right: 0;
+}
+
+.btnTugasTambah {
+    flex: 0 0 auto;
+    font-size: 1.1rem;
+}
+
+.btnTugasTambah[hidden] {
+    display: none;
+}
+
+/* Ringkasan status tugas milik pengguna (per mapel yang sedang dibuka). */
+.tugasRingkasan {
+    width: fit-content;
+    margin: 0 0 0.6rem;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.9rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 35%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 25%);
+    border-radius: 0;
+}
+
+.tugasRingkasan[hidden] {
+    display: none;
+}
+
+.tugasRingkasan--selesai {
+    color: white;
+    background-color: rgba(27, 94, 32, 0.35);
+    border-color: #8ee6a0;
+}
+
+.tugasStatus {
+    width: 100%;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+    text-align: right;
+    color: white;
+    background-color: rgba(27, 94, 32, 0.35);
+    border: 0.0625rem solid #8ee6a0;
+    border-radius: 0.5rem;
+}
+
+.tugasStatus[hidden] {
+    display: none;
+}
+
+.tugasStatus--error {
+    color: white;
+    background-color: rgba(179, 38, 30, 0.35);
+    border-color: #ff9c9c;
+}
+
+/* Ruang deskripsi tugas di atas baris status. */
+.tugasInfo__item--deskripsi {
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.tugasInfo__item--deskripsi .tugasInfo__label {
+    flex: 0 0 auto;
+}
+
+.tugasInfo__item--deskripsi .tugasInfo__nilai {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    background-color: color-mix(in srgb, var(--primary), black 40%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 18%);
+    border-radius: 0.5rem;
+    color: white;
+}
+
+/* Tombol centang di kiri baris status. */
+.tugasInfo__item--status {
+    align-items: center;
+}
+
+.tugasInfo__cek {
+    flex: 0 0 auto;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: color-mix(in srgb, var(--primary), white 30%);
+    cursor: pointer;
+}
+
+.tugasInfo__cek:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.tugasInfo__cek:focus-visible {
+    outline: 0.125rem solid color-mix(in srgb, var(--primary), white 55%);
+    outline-offset: 0.125rem;
+}
+
+/* ==========================================================================
+   17. FORM TAMBAH TUGAS
+   ========================================================================== */
+.tugasForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tugasForm__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.tugasForm__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: 0.95rem;
+    color: white;
+}
+
+.tugasForm__field input,
+.tugasForm__field textarea,
+.tugasForm__field select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 28%);
+    border-radius: 0.5rem;
+}
+
+.tugasForm__field textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+.tugasForm__field input:focus,
+.tugasForm__field textarea:focus,
+.tugasForm__field select:focus {
+    outline: 0.125rem solid color-mix(in srgb, var(--primary), white 55%);
+    outline-offset: 0.0625rem;
+}
+
+@media (max-width: 40rem) {
+    .tugasForm__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   17. KELAS SAYA
+   ========================================================================== */
+.kelasWrap {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.kelasHero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    overflow: hidden;
+    margin: 0.75rem 0.75rem 0;
+    padding: 1.6rem 1.75rem;
+    background-image:
+        radial-gradient(circle at 88% 18%,
+            color-mix(in srgb, var(--primary), white 32%) 0,
+            transparent 46%),
+        linear-gradient(135deg,
+            color-mix(in srgb, var(--primary), black 30%),
+            color-mix(in srgb, var(--primary), black 55%));
+    border: 0.13125rem solid color-mix(in srgb, var(--primary), rgb(112, 125, 131) 80%);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.7);
+}
+
+.kelasHero::before,
+.kelasHero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.kelasHero::before {
+    width: 14rem;
+    height: 14rem;
+    top: -7rem;
+    right: -4rem;
+    background-color: color-mix(in srgb, var(--primary), white 22%);
+    opacity: 0.35;
+}
+
+.kelasHero::after {
+    width: 8rem;
+    height: 8rem;
+    bottom: -5rem;
+    right: 6rem;
+    border: 0.25rem solid color-mix(in srgb, var(--primary), white 45%);
+    opacity: 0.4;
+}
+
+.kelasHero__isi {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.kelasHero__label {
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.kelasHero__judul {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+
+.kelasHero__sub {
+    max-width: 34rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.kelasHero__stat {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.85rem 1.25rem;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 35%);
+    border-radius: 0.5rem;
+}
+
+.kelasHero__statAngka {
+    font-size: 1.9rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.kelasHero__statLabel {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.contTempl-kelas {
+    align-items: stretch;
+}
+
+.kelasPanel {
+    flex: 0 1 24rem;
+}
+
+.kelasHead {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem 1.5rem 0.75rem 0.75rem;
+}
+
+.kelasHead .listTitle {
+    position: relative;
+    margin: 0;
+    padding-bottom: 0.6rem;
+}
+
+.kelasHead .listTitle::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3rem;
+    height: 0.25rem;
+    background-color: color-mix(in srgb, var(--primary), white 55%);
+    border-radius: 62.4375rem;
+}
+
+.kelasAksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.kelasStatus {
+    margin: 0 1.5rem 1rem;
+    padding: 0.75rem 1rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 35%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 30%);
+    border-radius: 0.5rem;
+}
+
+.kelasStatus[hidden] {
+    display: none;
+}
+
+.kelasStatus--sukses {
+    color: white;
+    background-color: rgba(27, 94, 32, 0.35);
+    border-color: #8ee6a0;
+}
+
+.kelasStatus--gagal {
+    color: white;
+    background-color: rgba(179, 38, 30, 0.35);
+    border-color: #ff9c9c;
+}
+
+#kelasList{
+    margin-top: 10px;
+}
+
+.kelasPanel #kelasList {
+    gap: 0.5rem;
+    padding: 0 1.5rem 1.5rem 0.75rem;
+}
+
+.kelasItem {
+    padding: 0;
+    background-color: transparent;
+}
+
+.kelasItem__btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    width: 100%;
+    padding: 1.15rem 1.35rem;
+    color: white;
+    text-align: left;
+    background-color: color-mix(in srgb, var(--primary), black 50%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 12%);
+    border-radius: 0.5rem;
+    box-shadow: inset 0.25rem 0 0 transparent;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.kelasItem__btn:hover {
+    background-color: color-mix(in srgb, var(--primary), black 35%);
+    box-shadow: inset 0.25rem 0 0 color-mix(in srgb, var(--primary), white 45%);
+    transform: translateX(0.15rem);
+}
+
+.kelasItem--aktif .kelasItem__btn {
+    background-color: color-mix(in srgb, var(--primary), black 15%);
+    box-shadow: inset 0.25rem 0 0 white;
+}
+
+.kelasItem__nama {
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding-right: 4.5rem;
+}
+
+.kelasItem__meta {
+    font-size: 0.85rem;
+    color: white;
+}
+
+.kelasItem__badge {
+    position: absolute;
+    top: 1.15rem;
+    right: 1.35rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    color: white;
+    background-color: color-mix(in srgb, var(--primary), black 35%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 50%);
+    border-radius: 62.4375rem;
+}
+
+.kelasDetail {
+    position: relative;
+    overflow: hidden;
+    align-items: stretch;
+}
+
+.kelasDetail::before {
+    content: "";
+    position: absolute;
+    top: -6rem;
+    right: -6rem;
+    width: 16rem;
+    height: 16rem;
+    background-color: color-mix(in srgb, var(--primary), white 18%);
+    border-radius: 50%;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.kelasDetail__head {
+    position: relative;
+    margin-bottom: 1.25rem;
+    padding: 0.25rem 0 1.1rem;
+    border-bottom: 0.0625rem solid color-mix(in srgb, var(--primary), white 16%);
+}
+
+.kelasDetail__head .listTitle {
+    margin: 0 0 0.5rem;
+}
+
+.kelasDetail__peran {
+    display: inline-block;
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    background-color: color-mix(in srgb, var(--primary), white 22%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 40%);
+    border-radius: 62.4375rem;
+}
+
+.kelasInfo {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 0.65rem 1.25rem;
+    margin: 0 0 1.5rem;
+    padding: 1.1rem 1.25rem;
+    background-color: color-mix(in srgb, var(--primary), black 45%);
+    border: 0.0625rem solid color-mix(in srgb, var(--primary), white 14%);
+    border-radius: 0.5rem;
+}
+
+.kelasInfo dt {
+    color: white;
+}
+
+.kelasInfo dd {
+    margin: 0;
+    color: white;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.kelasInfo dd:first-of-type {
+    justify-self: start;
+    padding: 0.25rem 0.7rem;
+    color: black !important;
+    letter-spacing: 0.28em;
+    background-color: white;
+    border: 0.0625rem solid royalblue;
+    border-radius: 0.35rem;
+}
+
+.kelasDetail__aksi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.kelasKosong {
+    max-width: 26rem;
+    margin: auto;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.kelasKosong::before {
+    content: "";
+    display: block;
+    width: 4.5rem;
+    height: 4.5rem;
+    margin: 0 auto 1rem;
+    background-image: radial-gradient(circle at 35% 30%,
+        color-mix(in srgb, var(--primary), white 55%),
+        color-mix(in srgb, var(--primary), black 40%));
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--primary), transparent 72%);
+}
+
+.btnKelasSekunder {
+    padding: 0.9rem 1.5rem;
+    color: white;
+    background-color: transparent;
+    border: 0.125rem solid color-mix(in srgb, var(--primary), white 35%);
+    border-radius: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+.btnKelasSekunder:hover {
+    background-color: color-mix(in srgb, var(--primary), white 20%);
+}
+
+.kelasBtn--bahaya {
+    color: white;
+    border-color: #ff9c9c;
+}
+
+.kelasBtn--bahaya:hover {
+    background-color: rgba(179, 38, 30, 0.35);
+}
+
+.tugasForm__hint {
+    color: white;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 56rem) {
+    .kelasHero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.35rem 1.4rem;
+    }
+
+    .kelasHero__judul {
+        font-size: 1.65rem;
+    }
+
+    .kelasHero__stat {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding: 0.6rem 1rem;
+    }
+
+    .kelasHero__statAngka {
+        font-size: 1.5rem;
+    }
+
+    .contTempl-kelas {
+        flex-direction: column;
+    }
+
+    .kelasPanel {
+        flex: 1 1 auto;
+    }
+}
+
+/* ==========================================================================
+   WARNA TEKS
+   --------------------------------------------------------------------------
+   Semua teks di seluruh antarmuka dibuat putih. Aturan ini memakai
+   !important agar menimpa warna teks khusus (judul, tombol, status, error,
+   tautan, item nonaktif, dsb.) tanpa mengubah warna latar atau border.
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    color: white !important;
+}
+
+*::placeholder {
+    color: white !important;
+    opacity: 1;
+}
+
+

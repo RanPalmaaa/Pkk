@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id" data-api-base="/api" class="authChecking">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClasSpace</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="headerTop">
+           <div id="logoContainer">
+            <h1 id="logo">ClassSpace</h1>
+            <h1 id="logo_ver"> - Prototype Buid</h1>
+           </div>
+            <div class="settingsMenu">
+                <button class="btn btnSettings" type="button" aria-label="Pengaturan"
+                    aria-haspopup="true" aria-expanded="false" data-btn="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                </button>
+
+                <div class="settingsDropdown" id="settingsDropdown">
+                    <p class="settingsDropdown__title">Pengaturan</p>
+                    <button class="settingsDropdown__item" type="button" id="settingsAkun">Pengaturan Akun</button>
+                    <a class="settingsDropdown__item" href="anggota.html">Anggota Kelas</a>
+                    <button class="settingsDropdown__item" type="button" id="settingsPreferensi">Preferensi Tampilan</button>
+                    <button class="settingsDropdown__item" type="button" disabled>Bahasa</button>
+                    <hr class="settingsDropdown__divider">
+                    <button class="settingsDropdown__item" type="button" disabled>Bantuan</button>
+                    <button class="settingsDropdown__item" type="button" disabled>Tentang ClasSpace</button>
+                </div>
+            </div>
+        </div>
+        <nav class="headerNav">
+            <button class="btn btn__header" data-btn="headerNav" data-target="kelasId">Kelas</button>
+            <button class="btn btn__header" data-btn="headerNav" data-target="tugasId">Tugas</button>
+            <button class="btn btn__header" data-btn="headerNav" data-target="jadwalId">Jadwal</button>
+            <button class="btn btn__header" data-btn="headerNav" data-target="notifId">Notifikasi</button>
+            <button class="btn btn__header" type="button" id="btnKonfigurasi" hidden>Konfigurasi</button>
+            <button class="btn btn__header" data-btn="headerNav" data-target="accId">Akun</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- BERANDA -->
+        <section id="berandaId" class="" data-panel="panel">
+            <div class="heroImg">
+                <span class="heroTitle">
+                    <h1>ClasSpace</h1>
+                    <h2>Space for you, and your Class</h2>
+                </span>
+            </div>
+        </section>
+
+        <!-- KELAS SAYA -->
+        <section id="kelasId" data-panel="panel">
+            <div class="kelasWrap">
+                <div class="kelasHero">
+                    <div class="kelasHero__isi">
+                        <p class="kelasHero__label">ClasSpace</p>
+                        <h1 class="kelasHero__judul">Ruang Kelas</h1>
+                    </div>
+                    <div class="kelasHero__stat">
+                        <span class="kelasHero__statAngka" id="kelasHeroJumlah">0</span>
+                        <span class="kelasHero__statLabel">Kelas diikuti</span>
+                    </div>
+                </div>
+
+                <div class="contTempl contTempl-kelas pd-12">
+                    <div class="listTempl flex1 pd-12 kelasPanel">
+                        <div class="kelasHead">
+                            <h1 class="listTitle">Kelas Saya</h1>
+                            <div class="kelasAksi">
+                                <button class="btn btnAcc" type="button" id="btnBuatKelas">Buat Kelas</button>
+                                <button class="btn btnKelasSekunder" type="button" id="btnGabungKelas">Gabung</button>
+                            </div>
+                        </div>
+                        <p class="kelasStatus" id="kelasStatus" role="status" aria-live="polite" hidden></p>
+                        <ul class="list" id="kelasList">
+                            <li class="list__item bordersmall">Memuat kelas...</li>
+                        </ul>
+                    </div>
+
+                    <div class="listTempl flex1 pd-12 kelasDetail" id="kelasDetail">
+                        <p class="kelasKosong">Pilih kelas di sebelah kiri untuk melihat detailnya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TUGAS -->
+        <section id="tugasId" data-panel="panel">
+            <div class="contTempl pd-12">
+                <div class="listTempl flex1" id="matPelList">
+                    <h1 class="listTitle">Mata Pelajaran</h1>
+                    <ul class="list">
+                        <li class="list__item hoverBg" data-item="item">Agama - Islam</li>
+                        <li class="list__item hoverBg" data-item="item">Sejarah</li>
+                        <li class="list__item hoverBg" data-item="item">Pendidikan Pancasila</li>
+                        <li class="list__item hoverBg" data-item="item">Matematika</li>
+                        <li class="list__item hoverBg" data-item="item">PJOK</li>
+                        <li class="list__item hoverBg" data-item="item">Kewirausahaan</li>
+                        <li class="list__item hoverBg" data-item="item">UI/UX Designer</li>
+
+                        <li class="list__item list__item-drop">
+                            <button class="btn btn-listdrop hoverBg-target"
+                                data-target="drop-bahasa" aria-expanded="false" data-btn="dropBtn">Bahasa</button>
+                            <div class="list__item-grid" id="drop-bahasa">
+                                <ul class="list">
+                                    <li class="list__item hoverBg" data-item="dropitem">Bahasa Indonesia</li>
+                                    <li class="list__item hoverBg" data-item="dropitem">Bahasa Inggris</li>
+                                    <li class="list__item hoverBg" data-item="dropitem">Bahasa Jepang</li>
+                                    <li class="list__item hoverBg" data-item="dropitem">Bahasa Mandarin</li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="list__item list__item-drop">
+                            <button class="btn btn-listdrop hoverBg-target"
+                                data-target="drop-jurusan" aria-expanded="false" data-btn="dropBtn">Kejurusan</button>
+                            <div class="list__item-grid" id="drop-jurusan">
+                                <ul class="list">
+                                    <li class="list__item hoverBg" data-item="dropitem">PKK</li>
+                                    <li class="list__item hoverBg" data-item="dropitem">Pemrograman Perangkat Bergerak</li>
+                                    <li class="list__item hoverBg" data-item="dropitem">Pemrograman Dekstop</li>
+                                    <li class="list__item hoverBg" data-item="dropitem">Pemrograman Web</li>
+                                    <li class="list__item hoverBg" data-item="dropitem">Keahlian Kecerdasan <i>AI</i></li>
+                                </ul>
+                            </div>
+                        </li>
+                </ul>
+                </div>
+
+                <div class="listTempl flex1" data-tab="matPelDesc">
+                    <h1 class="listTitle">Mata Pelajaran</h1>
+                    <div class="matPelDescript">
+                        <div class="descTitle" data-title="matPelTitle">
+                            <h1 id="matPelTitle">MATA PELAJARAN</h1>
+                            <h2>Guru : <span id="matPelGuru">-</span></h2>
+                            <h2>Jam Pelajaran: <span id="matPelJam">-</span></h2>
+                            <h2>Hari : <span id="matPelHari">-</span></h2>
+                        </div>
+                        <div class="tugasHead">
+                            <h1 class="listTitle">Tugas</h1>
+                            <button class="btn btnAcc btnTugasTambah" type="button"
+                                id="btnTambahTugas" hidden>Tambah</button>
+                        </div>
+                        <p class="tugasRingkasan" id="tugasRingkasan" role="status"
+                            aria-live="polite" hidden></p>
+                        <p class="tugasStatus" id="tugasStatusPesan" role="status" hidden></p>
+                        <div class="tugasListCont">  
+                            <ul class="list" id="tugasList">
+                                <li class="list__item bordersmall">Pilih mata pelajaran di sebelah kiri.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JADWAL -->
+        <section id="jadwalId" data-panel="panel">
+            <div class="contTempl pd-12">
+                <div class="listTempl flex1 pd-12">
+                    <h1 style="place-self: center">Jadwal</h1>
+                    <div id="jadwalTableId" class="jadwalTable"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTIFIKASI -->
+        <section id="notifId" data-panel="panel">
+            <div class="contTempl contTempl-notif pd-12">
+                <div class="listTempl notifPanel">
+                    <h1 class="listTitle">Notifikasi</h1>
+                    <ul class="list" id="notifList"></ul>
+                </div>
+
+                <div class="listTempl flex1 notifDetail" id="notifDetail"></div>
+            </div>
+        </section>
+
+        <!-- AKUN -->
+        <section id="accId" data-panel="panel">
+            <div class="contTempl contTempl-acc pd-12">
+                <div class="cardTempl cardTempl__grid cardTempl__grid-acc">
+                    <div class="profileDesc">
+                        <div class="profileDesc_Name">
+                            <h1 id="profileNama">Random41</h1>
+                            <h2 id="profileNamaLengkap">GreyRandom41</h2>
+                        </div>
+                        <div class="profilePic">
+                            <img src="assets/img/ex2.png" alt="" id="ProfilePicId">
+                        </div>
+                    </div>
+
+                    <div class="userDescBox">
+                        <div class="userDesc">
+                            <dt>Nama</dt>
+                            <div>
+                                <dd id="profileFieldNama">GreyRandom41</dd>
+                            </div>
+                        </div>
+                        <div class="userDesc">
+                            <dt>Kelas</dt>
+                            <div>
+                                <dd id="profileFieldKelas"></dd>
+                            </div>
+                        </div>
+                        <div class="userDesc">
+                            <dt>Ulang Tahun</dt>
+                            <div>
+                                <dd id="profileFieldUlangTahun">24 Jan 2010</dd>
+                            </div>
+                        </div>
+                        <div class="userDesc">
+                            <dt>Hobi</dt>
+                            <div>
+                                <dd id="profileFieldHobi">Baca</dd>
+                            </div>
+                        </div>
+                        <div class="userDesc">
+                            <dt>Sekolah</dt>
+                            <div>
+                                <dd id="profileFieldSekolah"></dd>
+                            </div>
+                        </div>
+                        <div class="userDesc">
+                            <dt>Jabatan</dt>
+                            <div>
+                                <dd id="profileFieldJabatan">Ketua Kelas</dd>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profileBtns">
+                    <button class="btn btnAcc" type="button" id="btnUbahProfil">Ubah Profil</button>
+                    <button class="btn btnLogout" type="button">Log Out</button>
+                </div>
+                <p class="profileStatus" id="profileStatus" role="status" hidden></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL UBAH PROFIL -->
+    <div class="modal" id="modalUbahProfil" hidden>
+        <div class="modal__backdrop" data-tutup-modal></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalProfilTitle">
+            <div class="modal__head">
+                <h2 id="modalProfilTitle">Ubah Profil</h2>
+                <button class="modal__close" type="button" data-tutup-modal aria-label="Tutup">&times;</button>
+            </div>
+
+            <form id="formProfil" class="profilForm" novalidate>
+                <div class="profilForm__photo">
+                    <img src="assets/img/ex2.png" alt="Pratinjau foto profil" id="formFotoPreview">
+                    <div class="profilForm__photoInfo">
+                        <label class="profilForm__fileLabel" for="formFoto">Ganti foto profil</label>
+                        <input type="file" id="formFoto" name="foto"
+                            accept="image/jpeg,image/png,image/webp,image/gif">
+                        <p class="profilForm__hint">JPG, PNG, WEBP, atau GIF. Maksimal 2 MB.</p>
+                    </div>
+                </div>
+
+                <div class="profilForm__grid">
+                    <label class="profilForm__field" for="formNamaPanggilan">
+                        Nama panggilan
+                        <input id="formNamaPanggilan" name="namaPanggilan" maxlength="80" required>
+                    </label>
+                    <label class="profilForm__field" for="formNamaLengkap">
+                        Nama lengkap
+                        <input id="formNamaLengkap" name="namaLengkap" maxlength="150" required>
+                    </label>
+                    <label class="profilForm__field" for="formKelas">
+                        Kelas
+                        <input id="formKelas" name="kelas" maxlength="50">
+                    </label>
+                    <label class="profilForm__field" for="formUlangTahun">
+                        Ulang tahun
+                        <input id="formUlangTahun" name="ulangTahun" maxlength="40">
+                    </label>
+                    <label class="profilForm__field" for="formHobi">
+                        Hobi
+                        <input id="formHobi" name="hobi" maxlength="120">
+                    </label>
+                    <label class="profilForm__field" for="formSekolah">
+                        Sekolah
+                        <input id="formSekolah" name="sekolah" maxlength="180">
+                    </label>
+                    <div class="profilForm__field">
+                        Jabatan
+                        <span class="profilForm__readonly" id="formJabatan">Ketua Kelas</span>
+                    </div>
+                </div>
+
+                <p class="formError" id="formError" role="alert" hidden></p>
+
+                <div class="modal__actions">
+                    <button class="btn btnLogout" type="button" data-tutup-modal>Batal</button>
+                    <button class="btn btnAcc" type="submit" id="formSimpan">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL TAMBAH TUGAS (KHUSUS PENANGGUNG JAWAB) -->
+    <div class="modal" id="modalTambahTugas" hidden>
+        <div class="modal__backdrop" data-tutup-tugas></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTugasTitle">
+            <div class="modal__head">
+                <h2 id="modalTugasTitle">Tambah Tugas</h2>
+                <button class="modal__close" type="button" data-tutup-tugas aria-label="Tutup">&times;</button>
+            </div>
+
+            <form id="formTugas" class="tugasForm" novalidate>
+                <label class="tugasForm__field" for="tugasMapel">
+                    Mata pelajaran
+                    <select id="tugasMapel" name="mapelId" required></select>
+                </label>
+
+                <label class="tugasForm__field" for="tugasJudul">
+                    Judul tugas
+                    <input id="tugasJudul" name="judul" maxlength="200" required>
+                </label>
+
+                <label class="tugasForm__field" for="tugasDeskripsi">
+                    Deskripsi tugas
+                    <textarea id="tugasDeskripsi" name="deskripsi" rows="4" maxlength="10000"
+                        placeholder="Tuliskan rincian tugas"></textarea>
+                </label>
+
+                <div class="tugasForm__grid">
+                    <label class="tugasForm__field" for="tugasStatus">
+                        Status
+                        <select id="tugasStatus" name="status">
+                            <option value="belum">Belum selesai</option>
+                            <option value="selesai">Sudah selesai</option>
+                        </select>
+                    </label>
+                    <label class="tugasForm__field" for="tugasDeadline">
+                        Deadline
+                        <input type="date" id="tugasDeadline" name="deadline">
+                    </label>
+                </div>
+
+                <p class="formError" id="tugasFormError" role="alert" hidden></p>
+
+                <div class="modal__actions">
+                    <button class="btn btnLogout" type="button" data-tutup-tugas>Batal</button>
+                    <button class="btn btnAcc" type="submit" id="tugasSimpan">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL BUAT KELAS -->
+    <div class="modal" id="modalBuatKelas" hidden>
+        <div class="modal__backdrop" data-tutup-kelas></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalBuatKelasTitle">
+            <div class="modal__head">
+                <h2 id="modalBuatKelasTitle">Buat Kelas</h2>
+                <button class="modal__close" type="button" data-tutup-kelas aria-label="Tutup">&times;</button>
+            </div>
+
+            <form class="tugasForm" id="formBuatKelas" novalidate>
+                <label class="tugasForm__field" for="kelasNama">
+                    Nama kelas
+                    <input type="text" id="kelasNama" name="nama" maxlength="120" required>
+                </label>
+                <p class="formError" id="kelasBuatError" role="alert" hidden></p>
+                <div class="modal__actions">
+                    <button class="btn btnKelasSekunder" type="button" data-tutup-kelas>Batal</button>
+                    <button class="btn btnAcc" type="submit" id="kelasBuatSimpan">Buat Kelas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL GABUNG KELAS -->
+    <div class="modal" id="modalGabungKelas" hidden>
+        <div class="modal__backdrop" data-tutup-kelas></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalGabungKelasTitle">
+            <div class="modal__head">
+                <h2 id="modalGabungKelasTitle">Gabung Kelas</h2>
+                <button class="modal__close" type="button" data-tutup-kelas aria-label="Tutup">&times;</button>
+            </div>
+
+            <form class="tugasForm" id="formGabungKelas" novalidate>
+                <label class="tugasForm__field" for="kelasKode">
+                    Kode kelas
+                    <input type="text" id="kelasKode" name="kode" maxlength="20" required>
+                    <span class="tugasForm__hint"></span>
+                </label>
+                <p class="formError" id="kelasGabungError" role="alert" hidden></p>
+                <div class="modal__actions">
+                    <button class="btn btnKelasSekunder" type="button" data-tutup-kelas>Batal</button>
+                    <button class="btn btnAcc" type="submit" id="kelasGabungSimpan">Gabung</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PREFERENSI TAMPILAN -->
+    <div class="modal" id="modalPreferensi" hidden>
+        <div class="modal__backdrop" data-tutup-preferensi></div>
+        <div class="modal__dialog modal__dialog--kecil" role="dialog" aria-modal="true"
+            aria-labelledby="modalPreferensiTitle">
+            <div class="modal__head">
+                <h2 id="modalPreferensiTitle">Preferensi Tampilan</h2>
+                <button class="modal__close" type="button" data-tutup-preferensi aria-label="Tutup">&times;</button>
+            </div>
+
+            <p class="temaInfo">Pilih warna tampilan. Perubahan langsung diterapkan dan
+                tersimpan di perangkat ini.</p>
+
+            <div class="temaPilihan" role="group" aria-label="Warna tampilan">
+                <button class="temaOpsi" type="button" data-tema="biru" aria-pressed="true">
+                    <span class="temaOpsi__contoh temaOpsi__contoh--biru" aria-hidden="true"></span>
+                    <span class="temaOpsi__nama">Biru</span>
+                    <span class="temaOpsi__ket">Default</span>
+                </button>
+                <button class="temaOpsi" type="button" data-tema="green" aria-pressed="false">
+                    <span class="temaOpsi__contoh temaOpsi__contoh--green" aria-hidden="true"></span>
+                    <span class="temaOpsi__nama">Green</span>
+                    <span class="temaOpsi__ket">Hijau</span>
+                </button>
+            </div>
+
+            <div class="modal__actions">
+                <button class="btn btnAcc" type="button" data-tutup-preferensi>Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <template id="notif-template">
+        <li class="notif__item">
+            <button type="button" class="notif__btn">
+                <strong class="notif__title"></strong>
+                <span class="notif__time"></span>
+            </button>
+        </li>
+    </template>
+
+    <script src="js/api.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/kelas.js"></script>
+</body>
+</html>

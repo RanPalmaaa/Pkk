@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id" data-api-base="/api">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk & Daftar - ClasSpace</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loginPage">
+
+    <main class="loginMain">
+        <div class="loginCard">
+            <div class="loginBrand">
+                <h1 id="authTitle">Login</h1>
+            </div>
+
+            <!-- TAB SWITCHER: MASUK / DAFTAR -->
+            <div class="authTabs" role="tablist" aria-label="Pilihan Autentikasi">
+                <button class="authTab active" id="tabLogin" type="button" role="tab"
+                    aria-selected="true" aria-controls="loginForm">Masuk</button>
+                <button class="authTab" id="tabRegister" type="button" role="tab"
+                    aria-selected="false" aria-controls="registerForm">Daftar Akun</button>
+            </div>
+
+            <!-- FORM LOGIN (MASUK) -->
+            <form class="loginForm" id="loginForm" novalidate>
+                <label class="loginField" for="username">
+                    <span>Username</span>
+                    <input type="text" id="username" name="username" autocomplete="username" required>
+                </label>
+
+                <label class="loginField" for="password">
+                    <span>Password</span>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                </label>
+
+                <div class="loginRow">
+                    <label class="loginCheck" for="ingat">
+                        <input type="checkbox" id="ingat" name="ingat">
+                        <span>Ingat saya</span>
+                    </label>
+                </div>
+
+                <p class="loginError" id="loginError" role="alert" hidden></p>
+
+                <button class="btn loginBtn" type="submit" id="loginSubmit">Masuk</button>
+
+                <p class="loginSwitch">
+                    Belum punya akun? <button type="button" class="btnLink" id="btnPindahRegister">Daftar sekarang</button>
+                </p>
+            </form>
+
+            <!-- FORM SIGN UP (DAFTAR AKUN) -->
+            <form class="loginForm" id="registerForm" novalidate hidden>
+                <label class="loginField" for="regNama">
+                    <span>Nama Lengkap</span>
+                    <input type="text" id="regNama" name="nama" maxlength="150" required>
+                </label>    
+
+                <label class="loginField" for="regUsername">
+                    <span>Username</span>
+                    <input type="text" id="regUsername" name="username" autocomplete="username"
+                        maxlength="50" required>
+                </label>
+
+                <label class="loginField" for="regPassword">
+                    <span>Password</span>
+                    <input type="password" id="regPassword" name="password" autocomplete="new-password" required>
+                </label>
+
+                <label class="loginField" for="regKonfirmasi">
+                    <span>Ulangi Password</span>
+                    <input type="password" id="regKonfirmasi" name="konfirmasi" autocomplete="new-password" required>
+                </label>
+
+                <label class="loginField" for="regKodeKelas">
+                    <span>Kode Kelas <small class="loginOptional">(Opsional)</small></span>
+                    <input type="text" id="regKodeKelas" name="kodeKelas" maxlength="20">
+                </label>
+
+                <p class="loginError" id="regError" role="alert" hidden></p>
+
+                <button class="btn loginBtn" type="submit" id="regSubmit">Daftar & Masuk</button>
+
+                <p class="loginSwitch">
+                    Sudah punya akun? <button type="button" class="btnLink" id="btnPindahLogin">Masuk di sini</button>
+                </p>
+            </form>
+
+            <p class="loginBack">
+                <a href="index.html">Kembali ke Beranda</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
